@@ -65,6 +65,20 @@ una copia fiel de MongoDB.
 
 Procedimiento recomendado:
 
+Revision local: los metadatos FTDC de ambos directorios indican MongoDB 8.2.3.
+data/db tiene actividad hasta el 21 de junio de 2026; data hasta abril de 2026.
+Empezar por data/db, comprobando los documentos antes de elegirlo definitivamente.
+Con Docker Desktop y el motor Linux listos, el helper copia el respaldo, inicia
+mongo:8.2.3 sin publicar puertos y genera un mongodump privado:
+
+```powershell
+./deploy/Recover-LocalMongo.ps1 -SourcePath '../geo1/data/db'
+```
+
+Ejecutarlo desde la carpeta publicacion-github. Los originales no se modifican.
+La salida queda en recuperacion-mongo-FECHA/backup/geoconecta.archive.gz.
+El helper no fue ejecutado todavia porque el motor Docker Linux no estaba disponible.
+
 1. Si la base antigua todavia funciona, exportarla con mongodump. Es preferible
    a recuperar los archivos WiredTiger.
 2. Si solo quedan archivos, iniciar Docker Desktop. Hacer una copia de cada
