@@ -5,6 +5,7 @@
 node_modules
 vendor
 data
+recuperacion-mongo-*
 *.zip
 *.tar
 *.bak
