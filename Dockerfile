@@ -24,6 +24,9 @@ RUN composer install --no-dev --prefer-dist --no-interaction --optimize-autoload
 COPY --from=assets /app/public/build ./public/build
 COPY deploy/apache.conf /etc/apache2/sites-available/000-default.conf
 RUN sed -i 's/Listen 80/Listen 8080/' /etc/apache2/ports.conf \
-    && chmod +x deploy/start.sh
+    && chmod +x deploy/start.sh \
+    && a2dismod mpm_event mpm_worker \
+    && a2enmod mpm_prefork \
+    && apache2ctl -t
 EXPOSE 8080
 CMD ["sh", "deploy/start.sh"]
